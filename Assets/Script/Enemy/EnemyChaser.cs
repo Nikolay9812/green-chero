@@ -72,7 +72,7 @@ public class EnemyChaser : Enemy
         if (windUpTimer > 0f) return;
 
         // The hit only lands if the player is still close (a bit of extra reach feels fair)
-        if (distance <= attackRange + 0.4f) Debug.Log("Chaser hit the player for " + damage);
+        if (distance <= attackRange + 0.4f) playerHealth.TakeDamage(damage);
 
         CancelWindUp();
         cooldown = attackCooldown;

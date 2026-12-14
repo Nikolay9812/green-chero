@@ -16,6 +16,7 @@ public class Enemy : MonoBehaviour
     protected NavMeshAgent agent;
 
     protected Transform player;
+    protected PlayerHealth playerHealth;
 
     protected virtual void Awake()
     {
@@ -26,7 +27,12 @@ public class Enemy : MonoBehaviour
         agent.acceleration = 40f;
 
         GameObject playerObject = GameObject.FindWithTag("Player");
-        if (playerObject != null) player = playerObject.transform;
+
+        if (playerObject != null)
+        {
+            player = playerObject.transform;
+            playerHealth = player.GetComponent<PlayerHealth>();
+        }
         else Debug.LogWarning("Enemy: no object with the tag 'Player' in the scene!");
     }
 
@@ -44,7 +50,7 @@ public class Enemy : MonoBehaviour
     // Stands still (for example while winding up an attack)
     public void Stop()
     {
-         if (agent.isOnNavMesh) agent.isStopped = true;
+        if (agent.isOnNavMesh) agent.isStopped = true;
     }
 
     // Turns to face a point on the ground (no tilting)

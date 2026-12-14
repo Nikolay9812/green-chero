@@ -49,7 +49,8 @@ public class EnemyBullet : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
 
-        Debug.Log("Enemy bullet hit the player for " + damage);
+        PlayerHealth health = other.GetComponent<PlayerHealth>();
+        if (health != null) health.TakeDamage(damage);
         
         Destroy(gameObject);
     }

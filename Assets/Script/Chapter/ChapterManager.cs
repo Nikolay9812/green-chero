@@ -13,6 +13,12 @@ public class ChapterManager : MonoBehaviour
     private Room currentRoom;
     private int roomIndex;
 
+    void Awake()
+    {
+        // phones run at 30 FPS be default, ask for 60
+        Application.targetFrameRate = 60;
+    }
+
     void OnEnable()
     {
         RoomExit.Reached += OnRoomExitReached;

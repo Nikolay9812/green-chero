@@ -35,3 +35,7 @@ Thumbs.db
 
 # Unity build tools temp folder
 .utmp/
+
+# Unity performance test files, created during builds
+Assets/Resources/PerformanceTestRun*.json
+Assets/Resources/PerformanceTestRun*.json.meta

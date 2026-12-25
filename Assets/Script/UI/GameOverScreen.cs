@@ -22,15 +22,22 @@ public class GameOverScreen : MonoBehaviour
     void OnEnable()
     {
         PlayerHealth.Died += OnPlayerDied;
+        ChapterManager.ChapterCleared += OnStageCleared;
     }
     void OnDisable()
     {
         PlayerHealth.Died -= OnPlayerDied;
+        ChapterManager.ChapterCleared -= OnStageCleared;
     }
 
     void OnPlayerDied()
     {
-        Invoke(nameof(ShowGameOver),showDelay);
+        Invoke(nameof(ShowGameOver), showDelay);
+    }
+
+    void OnStageCleared()
+    {
+        Show("STAGE CLEAR", "PLAY AGAIN");
     }
 
     void ShowGameOver()

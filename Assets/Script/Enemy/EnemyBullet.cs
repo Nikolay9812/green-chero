@@ -47,11 +47,17 @@ public class EnemyBullet : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        if (other.GetComponentInParent<Wall>() != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         if (!other.CompareTag("Player")) return;
 
         PlayerHealth health = other.GetComponent<PlayerHealth>();
         if (health != null) health.TakeDamage(damage);
-        
+
         Destroy(gameObject);
     }
 }

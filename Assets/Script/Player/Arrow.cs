@@ -25,6 +25,12 @@ public class Arrow : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        if (other.GetComponentInParent<Wall>() != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Enemy enemy = other.GetComponentInParent<Enemy>();
         if (enemy == null || enemy.IsDead) return;
 
